@@ -76,7 +76,8 @@ public class DashboardController {
     void dashboard(ActionEvent event) {}
 
     @FXML
-    void employees(ActionEvent event) {
+    void employees(ActionEvent event) throws IOException {
+        Cafe_management.sceneChange("employeeManagement");
 
     }
 

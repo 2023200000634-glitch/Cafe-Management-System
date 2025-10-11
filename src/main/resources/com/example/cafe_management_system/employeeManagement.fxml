@@ -3,7 +3,16 @@
 <?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
@@ -19,11 +28,11 @@
                         <FontAwesomeIconView fill="#29b6f6" glyphName="USER" layoutX="64.0" layoutY="110.0" size="120" />
                      </children>
                   </AnchorPane>
-                  <Button fx:id="dashboardButton" layoutX="37.0" layoutY="236.0" mnemonicParsing="false" onAction="#dashboard" prefHeight="40.0" prefWidth="150.0" styleClass="active-button" stylesheets="@styleForAll.css" text="Dashboard" />
+                  <Button fx:id="dashboardButton" layoutX="37.0" layoutY="236.0" mnemonicParsing="false" onAction="#dashboard" prefHeight="40.0" prefWidth="150.0" stylesheets="@styleForAll.css" text="Dashboard" />
                   <Button fx:id="sellHistoryButton" layoutX="37.0" layoutY="388.0" mnemonicParsing="false" onAction="#sellHistory" prefHeight="40.0" prefWidth="150.0" text="Sell History" />
                   <Button fx:id="menuButton" layoutX="37.0" layoutY="338.0" mnemonicParsing="false" onAction="#menuAndOrder" prefHeight="40.0" prefWidth="150.0" stylesheets="@styleForAll.css" text="Menu" />
                   <Button fx:id="inventoryButton" layoutX="37.0" layoutY="285.0" mnemonicParsing="false" onAction="#inventory" prefHeight="40.0" prefWidth="150.0" text="Inventory" />
-                  <Button fx:id="employeesButton" layoutX="37.0" layoutY="442.0" mnemonicParsing="false" onAction="#employees" prefHeight="40.0" prefWidth="150.0" text="Employees" />
+                  <Button fx:id="employeesButton" layoutX="37.0" layoutY="442.0" mnemonicParsing="false" onAction="#employees" prefHeight="40.0" prefWidth="150.0" styleClass="active-button" stylesheets="@styleForAll.css" text="Employees" />
                   <Button fx:id="signOutButton" layoutX="21.0" layoutY="597.0" mnemonicParsing="false" onAction="#signOut" stylesheets="@styleForAll.css" text="sign out" />
                   <Label layoutX="19.0" layoutY="127.0" prefHeight="49.0" prefWidth="90.0" text="Welcome,">
                      <font>
@@ -51,7 +60,69 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <AnchorPane layoutX="133.0" layoutY="215.0" prefHeight="660.0" prefWidth="1034.6666666666667" styleClass="pane-shadow" stylesheets="@styleForAll.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
+            <AnchorPane layoutX="6.333333333333333" layoutY="10.0" prefHeight="660.0" prefWidth="1034.6666666666667" styleClass="pane-shadow" stylesheets="@styleForAll.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="6.333333333333333" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="10.0">
+               <children>
+                  <TableView fx:id="employeeTable" layoutX="66.66666666666667" layoutY="84.66666666666666" prefHeight="260.0" prefWidth="897.0" stylesheets="@table.css" AnchorPane.leftAnchor="61.0" AnchorPane.rightAnchor="61.0" AnchorPane.topAnchor="79.0">
+                    <columns>
+                      <TableColumn fx:id="idColumn" prefWidth="67.33334589004517" text="Id" />
+                      <TableColumn fx:id="nameColumn" prefWidth="105.99999237060547" text="Name" />
+                        <TableColumn fx:id="genderColumn" prefWidth="65.33334350585938" text="Gender" />
+                        <TableColumn fx:id="phoneColumn" prefWidth="126.66664123535156" text="Phone Number" />
+                        <TableColumn fx:id="nationalColumn" prefWidth="133.3333740234375" text="National Id/passport" />
+                        <TableColumn fx:id="roleColumn" prefWidth="103.33328247070312" text="Role" />
+                        <TableColumn fx:id="shiftColumn" prefWidth="84.6666259765625" text="Shift" />
+                        <TableColumn fx:id="statusColumn" prefWidth="87.33343505859375" text="Status" />
+                        <TableColumn fx:id="salaryColumn" prefWidth="109.33349609375" text="Salary" />
+                    </columns>
+                  </TableView>
+                  <Label layoutX="14.0" style="-fx-text-fill: #29b6f6;" text="Employee Management" textFill="#38efe6">
+                     <font>
+                        <Font name="System Bold" size="30.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="searchField" layoutX="730.0" layoutY="48.0" prefHeight="29.0" prefWidth="215.0" promptText="Search Here..........." styleClass="search-field" stylesheets="@styleForAll.css" />
+                  <TextField fx:id="idField" editable="false" layoutX="55.0" layoutY="386.0" />
+                  <Label layoutX="57.0" layoutY="369.0" text="Emloyee Id : " />
+                  <TextField fx:id="nameField" layoutX="57.0" layoutY="441.0" />
+                  <Label layoutX="59.0" layoutY="423.0" text="Emloyee name : " />
+                  <Label layoutX="59.0" layoutY="478.0" text="Date of birth : " />
+                  <DatePicker fx:id="birthDatePicker" layoutX="58.0" layoutY="494.0" prefHeight="29.0" prefWidth="155.0" />
+                  <Label layoutX="61.0" layoutY="531.0" text="Gender : " />
+                  <RadioButton fx:id="maleRB" layoutX="59.0" layoutY="551.0" mnemonicParsing="false" text="Male">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="gender" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="femaleRB" layoutX="148.0" layoutY="551.0" mnemonicParsing="false" text="Female" toggleGroup="$gender" />
+                  <Label layoutX="261.0" layoutY="368.0" text="National id/Passport No. " />
+                  <TextField fx:id="nationalIdField" layoutX="261.0" layoutY="387.0" />
+                  <Label layoutX="261.0" layoutY="424.0" text="Phone number : " />
+                  <TextField fx:id="numberField" layoutX="261.0" layoutY="443.0" />
+                  <Label layoutX="261.0" layoutY="480.0" text="Present Address : " />
+                  <TextArea fx:id="addressField" layoutX="261.0" layoutY="498.0" prefHeight="28.0" prefWidth="161.0" />
+                  <Label layoutX="491.0" layoutY="371.0" text="Join Date : " />
+                  <DatePicker fx:id="joinDatePicker" layoutX="490.0" layoutY="387.0" prefHeight="29.0" prefWidth="155.0" />
+                  <Label layoutX="492.0" layoutY="425.0" text="Role : " />
+                  <ChoiceBox fx:id="roleChoiceBox" layoutX="490.0" layoutY="442.0" prefWidth="150.0" stylesheets="@styleForAll.css" />
+                  <Label layoutX="492.0" layoutY="473.0" text="Shift" />
+                  <ChoiceBox fx:id="shiftChoiceBox" layoutX="490.0" layoutY="490.0" prefWidth="150.0" />
+                  <Label layoutX="491.0" layoutY="523.0" text="Status : " />
+                  <ChoiceBox fx:id="statusChoiceBox" layoutX="489.0" layoutY="540.0" prefWidth="150.0" />
+                  <Label layoutX="258.0" layoutY="544.0" text="Salary : " />
+                  <Slider fx:id="salarySlider" layoutX="258.0" layoutY="563.0" prefHeight="14.0" prefWidth="165.0" />
+                  <Label fx:id="salaryLabel" layoutX="314.0" layoutY="544.0" text="Label" />
+                  <Label fx:id="usernameLabel" layoutX="729.0" layoutY="369.0" text="Username: " />
+                  <TextField layoutX="727.0" layoutY="387.0" />
+                  <Label fx:id="passwordLabel" layoutX="730.0" layoutY="422.0" text="Password : " />
+                  <TextField layoutX="727.0" layoutY="438.0" />
+                  <Label fx:id="sequrityQuestionLabel" layoutX="729.0" layoutY="472.0" text="Sequrity Question : " />
+                  <ChoiceBox layoutX="726.0" layoutY="490.0" prefHeight="25.0" prefWidth="159.0" />
+                  <TextField layoutX="727.0" layoutY="538.0" />
+                  <Label fx:id="answerLabel" layoutX="730.0" layoutY="523.0" text="Answer : " />
+                  <Button fx:id="saveButton" layoutX="381.0" layoutY="591.0" mnemonicParsing="false" onAction="#saveEmployee" text="Save" />
+                  <Button fx:id="editButton" layoutX="456.0" layoutY="591.0" mnemonicParsing="false" onAction="#editEmployee" text="Edit" />
+                  <Button fx:id="deleteButton" layoutX="535.0" layoutY="591.0" mnemonicParsing="false" onAction="#deleteEmployee" text="Delete" />
+                  <Button fx:id="cleareButton" layoutX="626.0" layoutY="591.0" mnemonicParsing="false" onAction="#cleareField" text="Clear" />
+               </children></AnchorPane>
          </children>
       </AnchorPane>
    </center>
